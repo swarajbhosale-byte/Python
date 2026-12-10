@@ -105,24 +105,21 @@ else:
 
 
 
-# Review (Swati): This assignment hasn't been attempted yet - there's no
-# code under any of the TODOs, only the instructions. Please add your
-# solution below each TODO (or all together at the bottom, like you did in
-# assignment 4). A few pointers before you start:
+# Review (Swati): All 5 TODOs are done and correct. I ran the file with
+# several inputs (92 / YES / 3 / 1, 90 / no / 0 / 7, 89.99 / yes / 4 / 2)
+# and every branch printed the right message. Well done.
 #
-# - TODO 1: order matters in if/elif/else. Check the highest range first
-#   (>= 90), then >= 70, then else - Python stops at the first match, so
-#   you don't need "and < 90" on the second condition.
-# - TODO 2: to make "yes", "Yes" and "YES" all count, compare a lowercased
-#   copy: automation_ready_input.lower() == "yes". That comparison already
-#   gives you a real True/False - no if/else needed to build the bool.
-# - TODO 3: use == for the 0 check (a single = is assignment and will give
-#   a SyntaxError inside an if).
-# - TODO 4: automation_ready is already a bool, so "and automation_ready"
-#   is enough - no need for "== True".
-# - TODO 5: remember to cast with int() first; "1" (string) is not equal
-#   to 1 (int), so comparing the raw input() result would never match.
+# What you got right:
+# - TODO 1: ranges are checked highest first (>= 90, then >= 70, then
+#   else), so no extra "and < 90" was needed. The 90 and 89.99 boundaries
+#   both land in the correct branch.
+# - TODO 2: automation_ready_input.lower() == "yes" builds a real bool in
+#   one line, and "YES" / "Yes" / "yes" all work.
+# - TODO 3: == 0 first, then <= 4, then else covers 0, 1-4 and 5+ exactly.
+# - TODO 4: "and automation_ready" without "== True". Clean.
+# - TODO 5: cast to int() before comparing, plus an else for bad numbers.
 #
-# Same reminder as assignment 4: keep this file to runnable Python only.
-# If you want to include your test-run output, put it in comments (# ...),
-# not as bare text, so the file still runs.
+# One thing to think about (no change needed now): if the user types text
+# like "abc" for a number, float()/int() crashes with a ValueError. As a
+# tester, always ask "what happens with invalid input?". You'll learn how to
+# handle this with try / except in assignment 9.

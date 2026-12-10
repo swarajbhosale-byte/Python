@@ -249,3 +249,18 @@ def log_result(test_name, result="pass"):
 
 log_result("login_test")
 log_result("logout_test", "fail")
+
+
+# Review (Swati): Excellent. All 6 TODOs are correct, including the bonus.
+# Output checked: 80.0 and 0.0 for the pass percentage (the total == 0 guard
+# works), Excellent / Good / Needs attention for 95 / 75 / 40, 3 passed and
+# 2 failed, the summary "Passed: 4, Failed: 1, Pass percentage: 80.0% ->
+# Good", and [PASS] login_test / [FAIL] logout_test for the default
+# parameter. Every function uses return (not print) where asked, and you
+# unpacked two return values with passed, failed = count_results(...).
+#
+# One improvement: in TODO 5 you defined print_banner, count_results,
+# calculate_pass_percentage and get_status a second time. That isn't
+# needed. Functions defined once (in TODOs 1-4) can be called anywhere
+# below, and that reuse is the whole point of writing functions. TODO 5 could
+# be just the test_results list plus the 5 calls and the print.

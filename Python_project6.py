@@ -188,3 +188,20 @@ if len(failed_tests) == 0:
 else:
     print("Failed test cases:", failed_tests)
 
+
+# Review (Swati): All 6 TODOs are done and correct, and the output matches
+# what was asked: list basics, numbered list, PASS/FAIL with warnings, the
+# summary line (Passed: 3, Failed: 2, Pass percentage: 60.0%), the while
+# loop that stops on "done"/"DONE", and the failed_tests bonus. Nice use of
+# break in the while loop and of len(failed_tests) == 0 for the empty check.
+#
+# Small improvements:
+# - TODO 2: print(counter, ".", name) puts spaces around the dot:
+#   "1 . login_test". To get "1. login_test", use an f-string:
+#   print(f"{counter}. {name}"), or try enumerate(test_cases, 1).
+# - You re-create test_cases / test_results at the start of almost every
+#   TODO. Since they're already defined above, you can just reuse them.
+#   Less repetition means fewer places for a typo to sneak in.
+# - TODO 5 (tester's mindset): if the user just presses Enter, an empty
+#   name "" gets added to the list. Try adding a check like
+#   "if new_test.strip() == '':" to skip empty names.
